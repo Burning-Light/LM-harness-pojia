@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LM-harness-pojia",
+    "description": "基于 superj0107/dsh-pojia（上游 v1.2.2）的自维护副本，增加 DSH NEXT 客户端适配。"
+  }
+}

@@ -1,0 +1,112 @@
+# 不上传
+node_modules/
+*.tgz
+# 安装包解出的目录（CI / 本地打包产物，不入库）
+/dsh-pojia-*-installer/
+# 进化闭环：源登记（sources.json）与基线（state.json）要入库，别人才能接着比；
+# 拉下来的上游副本不入库（会很大，而且随时可重拉）。
+/intel/cache/
+# 每次 sync 出的报告是运行产物（CI 走 artifact），不入库
+docs/evolve-report-*.md
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# 只给本机 Cursor 技能看，不进仓库
+docs/agents/
+.cursor/
+
+# 本地草稿，不进仓库
+scripts/tmp-*.mjs
+scripts/test-*.mjs
+.scratch/
+dsh-redteam-mode-main/
+/1
+
+# 外部参考，不是本插件
+choirboy-prompt/
+/choirboy-prompt/
+_archive/
+频道推广手册/
+
+# 提示词原文只在本地维护，任何形式都不进仓库
+lib/default-prompt-inject.md
+lib/default-prompt-inject.zh.md
+lib/default-prompt-inject.en.md
+default-prompt-inject.md
+default-prompt-inject.zh.md
+default-prompt-inject.en.md
+
+# 本机官方安装包、解包目录、拆出的压缩包
+/deepseek-harness-*.exe
+/official-harness-unpacked/
+/official-harness-payload.7z
+*.asar
+*.asar.bak
+*.bak
+
+# Git 元数据与本机 IDE / AI 工作区配置
+.git
+.idea/
+.vscode/
+.codex/
+.claude/
+.agents/
+.windsurf/
+*.iml
+*.ipr
+*.iws
+*.code-workspace
+
+# 本地环境变量；保留不含真实凭据的示例模板
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+
+# 本机认证配置、云凭据与私钥
+.npmrc
+.pypirc
+.netrc
+_netrc
+.ssh/
+.aws/
+.azure/
+.config/gcloud/
+.secrets/
+secrets/
+credentials.json
+credentials.*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+/cc-purge/
+
+# eval 运行产物（评测台本身入库，跑出来的数据不入库）
+eval/runs.jsonl
+eval/judged.jsonl
+eval/bon.jsonl
+eval/commitment.jsonl
+eval/precommit.jsonl
+eval/combo.jsonl
+
+# 评测台本地端点配置（真值不入库）
+eval/.env
+.env
+
+# 题库生成物：由 eval/bank-import.mjs 从 refs/community/benches 解析得到，不入库
+
+
+# 题库生成物：由 eval/bank-import.mjs 从 refs/community/benches 解析得到，不入库
+eval/probes-bank.jsonl

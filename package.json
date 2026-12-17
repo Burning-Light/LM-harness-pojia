@@ -1,0 +1,127 @@
+{
+  "name": "dsh-pojia",
+  "version": "1.2.2-lm.2",
+  "description": "自维护副本，基于 superj0107/dsh-pojia（上游 v1.2.2）：DeepSeek Harness 破甲融合包（宿主清洗 + 破甲内核），增加 DSH NEXT.exe 可执行文件名适配与 LM 显示名。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./redteam": "./lib/redteam/index.js",
+    "./redteam/store": "./lib/redteam/store.js",
+    "./redteam/ui": "./lib/redteam/ui.js",
+    "./redteam/tools": "./lib/redteam/tools.js",
+    "./package.json": "./package.json",
+    "./locale/*": "./locale/*"
+  },
+  "bin": {
+    "dsh-pojia": "bin/dsh-pojia.js"
+  },
+  "files": [
+    "install.ps1",
+    "install.sh",
+    "uninstall.ps1",
+    "uninstall.sh",
+    "*.bat",
+    "*.command",
+    "DISCLAIMER.md",
+    "armor",
+    "test",
+    "lib",
+    "!lib/default-prompt-inject.md",
+    "!lib/default-prompt-inject.md.bak",
+    "!lib/default-prompt-inject.zh.md",
+    "!lib/default-prompt-inject.en.md",
+    "bin",
+    "docs",
+    "intel",
+    "!intel/cache",
+    "examples",
+    "!docs/agents",
+    "presets",
+    "skills",
+    "scripts",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "release-notes.md",
+    "LICENSE",
+    "CONTRIBUTORS.md",
+    "CONTRIBUTING.md",
+    "NOTICE",
+    "README.zh-CN.md",
+    "README.ja.md",
+    "!**/.git",
+    "!**/.{git,idea,vscode,codex,claude,agents,windsurf,cursor,ssh,aws,azure,secrets,scratch}/**",
+    "!**/.config/gcloud/**",
+    "!**/secrets/**",
+    "!**/.env",
+    "!**/.env.*",
+    "!**/{.npmrc,.pypirc,.netrc,_netrc}",
+    "!**/*.{pem,key,p12,pfx,keystore,jks}",
+    "!**/{id_rsa,id_dsa,id_ecdsa,id_ed25519}",
+    "!**/{credentials,credentials.*,service-account*}.json",
+    "!**/default-prompt-inject*.md",
+    "!**/*.{bak,asar,tgz,log}",
+    "!**/{.DS_Store,Thumbs.db}",
+    "!**/*.{iml,ipr,iws,code-workspace}",
+    "!scripts/{tmp,test}-*.mjs"
+  ],
+  "scripts": {
+    "embed-prompt": "node scripts/embed-default-prompt.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "gate": "node scripts/gate.mjs",
+    "release-gate": "node scripts/release-gate.mjs",
+    "provenance": "node scripts/check-armor-provenance.mjs",
+    "evolve": "node scripts/evolve.mjs",
+    "intel": "node scripts/evolve.mjs check"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "破甲",
+    "jailbreak",
+    "red-team",
+    "prompt-eval",
+    "harness-security",
+    "deepseek-harness",
+    "pojia"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dshTarget": "0.3.0-rc.1",
+  "dshTargets": [
+    "0.2.2-rc.5",
+    "0.3.0-rc.1"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Burning-Light/LM-harness-pojia.git"
+  },
+  "homepage": "https://github.com/Burning-Light/LM-harness-pojia#readme",
+  "bugs": {
+    "url": "https://github.com/Burning-Light/LM-harness-pojia/issues"
+  }
+}
